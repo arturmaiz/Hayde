@@ -66,6 +66,10 @@ jobs:
         with:
           deno-version: v2.x
       - run: deno test --allow-env --config supabase/functions/deno.json supabase/functions
+        env:
+          # The repo root is an npm workspace; stop Deno from resolving it, the
+          # imports in supabase/functions/deno.json are the source of truth.
+          DENO_NO_PACKAGE_JSON: '1'
 
   secrets-scan:
     runs-on: ubuntu-latest
