@@ -25,6 +25,8 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - name: Exercise seed is in sync with the catalog
+        run: npm run seed:catalog && git diff --exit-code supabase/seeds
       - run: npm run build
       - run: npm audit --audit-level=high --omit=dev
 
