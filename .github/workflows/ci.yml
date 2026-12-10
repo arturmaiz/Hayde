@@ -62,10 +62,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check for Edge Functions
+        id: fn
+        run: |
+          if [ -f supabase/functions/deno.json ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No supabase/functions/deno.json yet; skipping Edge Function tests."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: denoland/setup-deno@v2
+        if: steps.fn.outputs.present == 'true'
         with:
           deno-version: v2.x
-      - run: deno test --allow-env --config supabase/functions/deno.json supabase/functions
+      - if: steps.fn.outputs.present == 'true'
+        run: deno test --allow-env --config supabase/functions/deno.json supabase/functions
+        env:
+          # The repo root is an npm workspace; stop Deno from resolving it, the
+          # imports in supabase/functions/deno.json are the source of truth.
+          DENO_NO_PACKAGE_JSON: '1'
 
   secrets-scan:
     runs-on: ubuntu-latest

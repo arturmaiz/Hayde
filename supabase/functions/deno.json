@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "useUnknownInCatchVariables": true,
+    "verbatimModuleSyntax": true
+  },
+  "imports": {
+    "@hayde/domain": "../../packages/domain/src/index.ts",
+    "@std/assert": "jsr:@std/assert@^1",
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@^2",
+    "zod": "npm:zod@^4.6.7"
+  },
+  "nodeModulesDir": "none"
+}

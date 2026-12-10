@@ -21,7 +21,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "npm -w @hayde/web run test:e2e",
-    "test:functions": "deno test --allow-env --config supabase/functions/deno.json supabase/functions",
+    "test:functions": "DENO_NO_PACKAGE_JSON=1 deno test --allow-env --config supabase/functions/deno.json supabase/functions",
     "seed:catalog": "node scripts/seed-catalog.ts",
     "gen:vapid": "node scripts/generate-vapid-keys.ts",
     "check": "npm run lint && npm run typecheck && npm test",
