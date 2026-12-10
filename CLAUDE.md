@@ -1,89 +1,34 @@
-# Flambe — Kitchen Runner
+# Hayde — AI-powered, injury-aware training
 
-## Project Overview
-A polished, mobile-friendly cooking-themed endless runner game built with Flutter and the Flame game engine.
-Playable as PWA at: **https://arturmaiz.github.io/Hayde/**
+Web app (PWA) that builds personalized workout plans from a user's goals and health status
+(injuries), adapts them over time, demonstrates every exercise in 3D, tracks progress, and has
+free + premium tiers. React frontend, Supabase backend (no servers to manage).
 
-## Tech Stack
-- **Flutter 3.29+** (Dart)
-- **Flame engine** for game loop, components, collision detection
-- **shared_preferences** for best score persistence
-- All visuals drawn with Canvas — no image assets required
+## Layout
 
-## File Structure
-```
-lib/
-  main.dart                    — App entry, MaterialApp + GameWidget
-  game/
-    flambe_game.dart           — Main FlameGame class, orchestrates everything
-    config.dart                — All tuneable constants in one place
-  components/
-    player.dart                — Chef character with jump physics
-    ground.dart                — Scrolling kitchen floor
-    background.dart            — Parallax kitchen background (3 layers)
-    obstacle.dart              — Obstacle component
-    collectible.dart           — Ingredient collectible
-    particle_effect.dart       — Particle burst effects
-  managers/
-    obstacle_manager.dart      — Timer-based obstacle spawning
-    collectible_manager.dart   — Timer-based collectible spawning
-  overlays/
-    main_menu.dart             — Start screen (Flutter widget)
-    game_over.dart             — Game over screen with score + retry
-    hud.dart                   — In-game score display
-  painters/
-    chef_painter.dart          — Canvas drawing for the chef character
-    obstacle_painters.dart     — Canvas drawing for obstacles
-    collectible_painters.dart  — Canvas drawing for ingredients
-    kitchen_bg_painter.dart    — Canvas drawing for background layers
-  data/
-    score_repository.dart      — Best score persistence
-web/
-  index.html                   — PWA shell with iOS meta tags
-  manifest.json                — PWA manifest
-  splash/                      — iOS splash screen images
-.github/workflows/
-  deploy.yml                   — Auto-deploy to GitHub Pages on push to main
-```
+- `apps/web` — React 19 + Vite + Tailwind v4 + Motion PWA
+- `packages/domain` — pure TS rules shared by web + Edge Functions (catalog, safety, planner, progression)
+- `supabase` — migrations + RLS, Edge Functions (Deno), pgTAP tests
+- `docs/` — ARCHITECTURE.md (layers, folder rules), SETUP.md, SECURITY.md, DESIGN.md
 
-## Game Architecture
-| Component | What it does |
-|---|---|
-| `GameConfig` | Every tuneable value in one place (gravity, speed, colors, sizes) |
-| `FlambeGame` | Main game class — state machine, game loop, orchestration |
-| `Player` | Chef character with gravity, jump, squash-stretch animation |
-| `Obstacle` | Kitchen items (pot, pan, fire, rolling pin, knife block) scrolling left |
-| `Collectible` | Ingredients (8 types) floating and bobbing |
-| `ObstacleManager` | Spawns obstacles with decreasing interval |
-| `CollectibleManager` | Spawns ingredients, sometimes in arc patterns |
-| `Background` | 3-layer parallax kitchen scene |
-| `Ground` | Scrolling checkered kitchen floor |
+**Read `docs/ARCHITECTURE.md` before adding files.** Layer boundaries are enforced by ESLint:
+`app → features → modules → design/shared → domain`; cross-feature imports only via `index.ts`;
+components never call Supabase directly (go through `features/*/api`).
 
-## Easy Tweaks (GameConfig)
-| Key | Effect |
-|---|---|
-| `gravity` | Higher = heavier feel |
-| `jumpForce` | More negative = higher jump |
-| `initialSpeed` | Starting scroll speed |
-| `speedIncrement` | How fast difficulty ramps |
-| `initialObstacleInterval` | Starting gap between obstacles |
-| `collectibleScore` | Points per ingredient collected |
+## Commands
 
-## Build & Deploy
 ```bash
-flutter pub get
-flutter build web --release --base-href "/Hayde/"
+npm install
+npm run dev            # web app (demo backend unless Supabase env is set)
+npm run check          # lint + typecheck + unit tests
+npm run test:e2e       # Playwright (demo mode)
+npm run build
 ```
-GitHub Actions auto-deploys from `main` to GitHub Pages.
 
-## How to Play on iPhone
-1. Open https://arturmaiz.github.io/Hayde/ in Safari
-2. Tap Share button → "Add to Home Screen"
-3. The game appears as an app icon — launches full screen like a native app
+## Key rules
 
-## Dev Notes
-- No frameworks beyond Flutter/Flame, no external images
-- All obstacle/character shapes drawn with Canvas primitives
-- Flutter web compiles to JavaScript, runs at 60fps
-- PWA configured for offline support and native iOS feel
-- The same codebase can compile to native iOS/Android if needed later
+- Every plan (AI or rules) must pass `validatePlan` and only use exercises from `filterAllowedExercises`.
+- Injury rule: exercise blocked when `jointLoad[region] + severity > 3` (`packages/domain/src/safety`).
+- Never use `dangerouslySetInnerHTML`; never put secrets in `VITE_*` env vars.
+- All motion goes through `design/motion` tokens and must respect reduced motion.
+- New colors go in `app/styles/tokens.css` (OKLCH) — contrast is unit-tested.

@@ -1,0 +1,1 @@
+export { MannequinLoader } from './MannequinLoader';

@@ -1,28 +1,29 @@
-# Flambe - Kitchen Runner
+# Hayde
 
-A cooking-themed endless runner game built with Flutter and the Flame game engine.
+**Training that bends around your body.** Hayde builds a personal workout plan from your goals,
+schedule, equipment and injuries — then keeps it fresh and progressive, shows every exercise on an
+interactive 3D model, and visualizes your progress.
 
-Run as a chef through an endless kitchen, dodge pots, pans, and fire bursts while collecting ingredients for points!
+- 🏋️ Strength · 🏃 Running · 🧘 Yoga · Pilates · HIIT · Mobility
+- 🛡️ Injury-aware: every exercise is screened against your reported conditions and swapped with a reason
+- 🤖 Hybrid AI: Claude designs Premium plans inside a safety allowlist; a deterministic validator checks every plan
+- 🧍 3D form coach — no external videos
+- 📈 Progress analytics, streaks, milestones and push notifications
+- 🔒 Supabase Row-Level Security, strict CSP, server-enforced entitlements
 
-## Play Now
+## Quick start
 
-Open on your iPhone/Android: **https://arturmaiz.github.io/Hayde/**
+```bash
+npm install
+npm run dev
+```
 
-Add to Home Screen for full-screen native app experience.
+Without Supabase credentials the app runs in **demo mode** (everything stored in your browser).
+See [docs/SETUP.md](docs/SETUP.md) to connect Supabase, Anthropic, Stripe and Web Push.
 
-## Features
+## Docs
 
-- Cartoon-style Canvas-drawn visuals (no image assets)
-- Parallax scrolling kitchen background with 3 layers
-- 5 obstacle types: pot, pan, fire burst, rolling pin, knife block
-- 8 collectible ingredients with floating animation
-- Progressive difficulty (increasing speed and spawn rates)
-- Best score persistence
-- Particle effects on collect and death
-- Full PWA support (offline, add to home screen, splash screens)
-
-## Tech Stack
-
-- Flutter + Flame game engine
-- All visuals drawn with Canvas primitives
-- Deployed via GitHub Actions to GitHub Pages
+- [Architecture & folder conventions](docs/ARCHITECTURE.md)
+- [Setup & deployment](docs/SETUP.md)
+- [Security](docs/SECURITY.md)
+- [Design & motion system](docs/DESIGN.md)
