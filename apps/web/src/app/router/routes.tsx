@@ -3,6 +3,8 @@ import { createBrowserRouter } from 'react-router';
 
 import { DesignShowcasePage } from '@design/showcase';
 import { SignInPage, SignUpPage } from '@features/auth';
+import { OnboardingPage } from '@features/onboarding';
+import { TodayPage } from '@features/today';
 import { LandingPage } from '@features/welcome';
 
 import { AppShell } from '../layouts/AppShell';
@@ -32,12 +34,13 @@ export const router = createBrowserRouter([
       {
         element: <RequireAuth />,
         children: [
+          { path: '/onboarding', element: <OnboardingPage /> },
           {
             element: <RequireOnboarding />,
             children: [
               {
                 element: <AppShell />,
-                children: [],
+                children: [{ path: '/today', element: <TodayPage /> }],
               },
             ],
           },

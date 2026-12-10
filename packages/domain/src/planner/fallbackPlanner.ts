@@ -21,6 +21,16 @@ const GOAL_TITLE: Record<Goal, string> = {
   mobility_recovery: 'Move Better, Recover',
 };
 
+/** Completes "built to …" in the plan summary. */
+const GOAL_PURPOSE: Record<Goal, string> = {
+  muscle_gain: 'build muscle and strength',
+  fat_loss: 'burn fat while keeping your strength',
+  endurance: 'grow your endurance',
+  flexibility: 'improve your flexibility',
+  general_fitness: 'build all-round fitness',
+  mobility_recovery: 'ease stiffness and help you recover',
+};
+
 const ACTIVITY_NOUN: Record<ActivityType, string> = {
   strength: 'strength',
   running: 'running',
@@ -99,7 +109,7 @@ export function generateFallbackPlan(
   const mix = [...counts.entries()].map(([noun, n]) => `${n} ${noun}`).join(', ');
   const protectedRegions = profile.conditions.map((c) => regionLabel(c.region));
   const summary =
-    `A ${sessions.length}-day week (${mix}) built for ${GOAL_TITLE[profile.goal].toLowerCase()}. ` +
+    `A ${sessions.length}-day week (${mix}) built to ${GOAL_PURPOSE[profile.goal]}. ` +
     (protectedRegions.length
       ? `Every movement was screened to protect your ${protectedRegions.join(' and ')}. `
       : '') +

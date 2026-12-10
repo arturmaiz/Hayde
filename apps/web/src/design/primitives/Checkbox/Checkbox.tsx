@@ -21,6 +21,7 @@ export function Checkbox({ checked, onChange, label, description, className }: C
       htmlFor={id}
       className={cn(
         'flex min-h-14 cursor-pointer items-start gap-3 rounded-lg border p-4 transition-colors',
+        'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent',
         checked ? 'border-accent/60 bg-accent/8' : 'border-border hover:bg-surface-2',
         className,
       )}
