@@ -30,5 +30,7 @@ npm run build
 - Every plan (AI or rules) must pass `validatePlan` and only use exercises from `filterAllowedExercises`.
 - Injury rule: exercise blocked when `jointLoad[region] + severity > 3` (`packages/domain/src/safety`).
 - Never use `dangerouslySetInnerHTML`; never put secrets in `VITE_*` env vars.
+- Every catalog exercise needs a clip in `modules/exercise-player/clips` (keyed by `Exercise.animation`;
+  a test enforces it). Poses are authored in anatomical/world angles via `clips/builders.ts`.
 - All motion goes through `design/motion` tokens and must respect reduced motion.
 - New colors go in `app/styles/tokens.css` (OKLCH) — contrast is unit-tested.

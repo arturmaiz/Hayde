@@ -37,6 +37,8 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          // React first: otherwise it gets hoisted into the lazy three.js chunk (r3f depends on it).
+          if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react';
           if (id.includes('node_modules/three') || id.includes('@react-three')) return 'three';
           if (id.includes('node_modules/d3-')) return 'charts';
           if (id.includes('node_modules/@supabase')) return 'supabase';
