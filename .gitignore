@@ -1,5 +1,5 @@
 # deps & builds
-node_modules/
+node_modules
 dist/
 dev-dist/
 coverage/
